@@ -25,7 +25,6 @@ import com.vtiger.objectrepositoryutility.LoginPage;
 
 public class BaseClass {
 
-	//public DataBaseUtility dbLib = new DataBaseUtility();
 	public FileUtility fLib = new FileUtility();
 	public ExcelUtility eLib = new ExcelUtility();
 	public JavaUtility jLib = new JavaUtility();
@@ -33,7 +32,7 @@ public class BaseClass {
 	public AssertionUtility aLib = new AssertionUtility();
 
 	public WebDriver driver = null;
-	public static WebDriver sdriver = null;
+	//public static WebDriver sdriver = null;
 
 	@BeforeSuite(alwaysRun = true)
 	public void configBS() {
@@ -57,7 +56,7 @@ public class BaseClass {
 			driver = new ChromeDriver();
 		}
 
-		sdriver = driver;
+		//sdriver = driver;
 		UtilityClassObject.setDriver(driver);
 	}
 
