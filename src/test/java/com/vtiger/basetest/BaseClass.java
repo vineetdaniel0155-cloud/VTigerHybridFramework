@@ -43,11 +43,15 @@ public class BaseClass {
 	@Parameters("BROWSER")
 	@BeforeClass(alwaysRun = true)
 	public void configBC(@Optional String browser) throws Throwable {
-	    String targetBrowser = System.getProperty("browser");
+	    String targetBrowser = browser;
 	    if (targetBrowser == null || targetBrowser.isBlank()) {
-	        targetBrowser = (browser != null && !browser.isBlank())
-	                ? browser
-	                : fLib.getDataFromPropertiesFile("browser");
+	        targetBrowser = System.getProperty("browser");
+	    }
+	    if (targetBrowser == null || targetBrowser.isBlank()) {
+	        targetBrowser = System.getenv("BROWSER");
+	    }
+	    if (targetBrowser == null || targetBrowser.isBlank()) {
+	        targetBrowser = fLib.getDataFromPropertiesFile("browser");
 	    }
 
 	    if (targetBrowser.equalsIgnoreCase("chrome")) {
@@ -60,7 +64,6 @@ public class BaseClass {
 	        driver = new ChromeDriver();
 	    }
 
-	    sdriver = driver;
 	    UtilityClassObject.setDriver(driver);
 	}
 	
