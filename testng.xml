@@ -2,8 +2,8 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="VTigerSuite">
 	<listeners>
-		<listener class-name="GenericUtility.ListenerImplementation" />
-	</listeners>
+    <listener class-name="com.vtiger.generic.listenerutility.ListenerImplementation" />
+</listeners>
 
 	<test thread-count="5" name="RegressionTest">
 			<classes>
