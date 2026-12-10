@@ -65,9 +65,9 @@
     <artifactId>maven-surefire-plugin</artifactId>
     <version>3.5.2</version>
     <configuration>
-        <suiteXmlFiles>
-            <suiteXmlFile>${suiteFile}</suiteXmlFile>
-        </suiteXmlFiles>
+       <suiteXmlFiles>
+    <suiteXmlFile>${suiteFile}</suiteXmlFile>
+</suiteXmlFiles>
     </configuration>
 </plugin>
 		</plugins>
