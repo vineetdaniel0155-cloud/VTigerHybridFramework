@@ -30,7 +30,8 @@ public class BaseClass {
 	public JavaUtility jLib = new JavaUtility();
 	public WebDriverUtility wLib = new WebDriverUtility();
 	public AssertionUtility aLib = new AssertionUtility();
-
+	
+	public static WebDriver sdriver = null;
 	public WebDriver driver = null;
 	//public static WebDriver sdriver = null;
 
@@ -42,24 +43,28 @@ public class BaseClass {
 	@Parameters("BROWSER")
 	@BeforeClass(alwaysRun = true)
 	public void configBC(@Optional String browser) throws Throwable {
-		String targetBrowser = (browser != null && !browser.isBlank())
-				? browser
-				: fLib.getDataFromPropertiesFile("browser");
+	    String targetBrowser = System.getProperty("browser");
+	    if (targetBrowser == null || targetBrowser.isBlank()) {
+	        targetBrowser = (browser != null && !browser.isBlank())
+	                ? browser
+	                : fLib.getDataFromPropertiesFile("browser");
+	    }
 
-		if (targetBrowser.equalsIgnoreCase("chrome")) {
-			driver = new ChromeDriver();
-		} else if (targetBrowser.equalsIgnoreCase("firefox")) {
-			driver = new FirefoxDriver();
-		} else if (targetBrowser.equalsIgnoreCase("edge")) {
-			driver = new EdgeDriver();
-		} else {
-			driver = new ChromeDriver();
-		}
+	    if (targetBrowser.equalsIgnoreCase("chrome")) {
+	        driver = new ChromeDriver();
+	    } else if (targetBrowser.equalsIgnoreCase("firefox")) {
+	        driver = new FirefoxDriver();
+	    } else if (targetBrowser.equalsIgnoreCase("edge")) {
+	        driver = new EdgeDriver();
+	    } else {
+	        driver = new ChromeDriver();
+	    }
 
-		//sdriver = driver;
-		UtilityClassObject.setDriver(driver);
+	    sdriver = driver;
+	    UtilityClassObject.setDriver(driver);
 	}
-
+	
+	
 	@BeforeMethod(alwaysRun = true)
 	public void configBM() throws Throwable {
 		String url = fLib.getDataFromPropertiesFile("url");
