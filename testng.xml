@@ -6,9 +6,9 @@
 	</listeners>
 
 	<test thread-count="5" name="RegressionTest">
-		<classes>
-			<class name="com.vtiger.contacttest.CreateContactTest" />
-			<class name="com.vtiger.orgtest.CreateOrganizationTest" />
+			<classes>
+    <class name="com.vtiger.orgtest.CreateOrgTest" />
+    <class name="com.vtiger.contacttest.CreateContactTest" />
 		</classes>
 	</test>
 </suite>
